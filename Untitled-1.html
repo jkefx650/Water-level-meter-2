@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tank Water Level Project</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --blue: #0878a4;
+      --blue-dark: #07546f;
+      --paper: #ffffff;
+      --line: #dce5ea;
+      --soft: #eef6f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #edf2f4;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--ink);
+      color: white;
+      padding: 22px 32px;
+    }
+
+    header div {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    header h1 {
+      margin-bottom: 4px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.2;
+    }
+
+    .group-number {
+      margin: 0;
+      color: #caeaf4;
+      font-size: 18px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-top: 20px;
+      padding: 24px;
+    }
+
+    section h2 {
+      margin-bottom: 14px;
+      color: var(--blue-dark);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    section h3 {
+      margin: 18px 0 6px;
+      color: var(--blue-dark);
+    }
+
+    a {
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    ol,
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .formula {
+      padding: 14px 18px;
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+      font-size: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .example {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .example div {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .example strong {
+      display: block;
+      color: var(--blue-dark);
+      font-size: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      background: #111827;
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .speech {
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+      padding: 18px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 18px 20px;
+      }
+
+      main {
+        padding: 0 12px 24px;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      .example {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Jayakrishnan Gopalan Pillai</h1>
+      <p class="group-number">Group Number: 4250z</p>
+    </div>
+  </header>
+
+  <main>
+    <img class="project-image" src="WhatsApp Image 2026-12-07 at 5.35.02 PM.jpeg" alt="Tank water level circuit project working example">
+
+    <section>
+      <h2>1. Project Overview</h2>
+      <p><a href="https://www.tinkercad.com/things/fQFI98H9QXj-tank-water-level-project" target="_blank" rel="noopener noreferrer">View the project on Tinkercad</a></p>
+      <p>Your project measures the water level inside a tank using an <strong>HC-SR04 ultrasonic sensor</strong> and an <strong>Arduino Uno</strong>.</p>
+      <p>The ultrasonic sensor is placed at the top of the tank, facing down towards the water. It measures the distance between the sensor and the water surface. The Arduino uses this distance to calculate the water level.</p>
+    </section>
+
+    <section>
+      <h2>2. Components Used</h2>
+      <h3>1. Arduino Uno</h3>
+      <p>The main microcontroller. It receives distance data and calculates the water level.</p>
+
+      <h3>2. HC-SR04 Ultrasonic Sensor</h3>
+      <p>Measures the distance between the sensor and the water surface using ultrasonic sound waves.</p>
+
+      <h3>3. LCD Display (if used)</h3>
+      <p>Displays the water level or distance measurement.</p>
+
+      <h3>4. Jumper Wires</h3>
+      <p>Connect the ultrasonic sensor and other components to the Arduino.</p>
+    </section>
+
+    <section>
+      <h2>3. Working Principle</h2>
+      <p>The working process has five steps:</p>
+      <ol>
+        <li>The Arduino sends a trigger signal to the ultrasonic sensor.</li>
+        <li>The sensor sends ultrasonic sound waves towards the water surface.</li>
+        <li>The sound waves hit the water and reflect back to the sensor.</li>
+        <li>The sensor calculates the time taken for the sound waves to return.</li>
+        <li>The Arduino calculates the distance and converts it into the water level.</li>
+      </ol>
+      <p><strong>Important:</strong> The ultrasonic sensor measures the empty distance between itself and the water surface, not the water directly.</p>
+    </section>
+
+    <section>
+      <h2>4. How Arduino Calculates the Water Level</h2>
+      <p>The formula is:</p>
+      <p class="formula"><strong>Water Level = Tank Height - Measured Distance</strong></p>
+
+      <p>For example, suppose the tank height is 100 cm:</p>
+      <ul>
+        <li>Tank height = 100 cm</li>
+        <li>Measured distance = 30 cm</li>
+      </ul>
+
+      <div class="example">
+        <div><strong>100 cm</strong>Tank height</div>
+        <div><strong>30 cm</strong>Empty distance</div>
+        <div><strong>70 cm</strong>Calculated water level (70%)</div>
+      </div>
+
+      <p class="formula">100 - 30 = 70 cm</p>
+    </section>
+
+    <section>
+      <h2>5. How the Ultrasonic Sensor Works</h2>
+      <p>The HC-SR04 has four pins:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pin</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>VCC</td><td>Power supply (5V)</td></tr>
+          <tr><td>GND</td><td>Ground</td></tr>
+          <tr><td>TRIG</td><td>Sends ultrasonic signal</td></tr>
+          <tr><td>ECHO</td><td>Receives reflected signal</td></tr>
+        </tbody>
+      </table>
+
+      <p>The sensor uses the time taken by the sound wave to travel to the water and return.</p>
+      <p class="formula"><strong>Distance = (Time × Speed of Sound) / 2</strong></p>
+      <p>We divide by 2 because the sound travels two ways: towards the water and back.</p>
+    </section>
+
+    <section>
+      <h2>6. Arduino Code Concept</h2>
+      <p>Here is a simple example of the main calculation:</p>
+      <pre><code>const int trigPin = 9;
+const int echoPin = 10;
+
+float tankHeight = 100;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH);
+
+  float distance = duration * 0.0343 / 2;
+
+  float waterLevel = tankHeight - distance;
+
+  waterLevel = constrain(waterLevel, 0, tankHeight);
+
+  Serial.print("Water Level: ");
+  Serial.print(waterLevel);
+  Serial.println(" cm");
+
+  delay(1000);
+}</code></pre>
+      <p><em>This is example code. The tank height and pin numbers must match your actual project.</em></p>
+    </section>
+
+    <section>
+      <h2>7. Advantages of This Project</h2>
+      <ul>
+        <li>Non-contact water measurement</li>
+        <li>No need to place the sensor inside the water</li>
+        <li>Reduces water overflow</li>
+        <li>Provides continuous water level monitoring</li>
+        <li>Low-cost and easy to build</li>
+        <li>Can be upgraded to automatic water pump control</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Explanation for the Lecturer</h2>
+      <div class="speech">
+        <p><strong>Good morning everyone.</strong></p>
+        <p>My project is an Ultrasonic Water Level Meter using an Arduino Uno.</p>
+        <p>The main purpose of this project is to measure the water level inside a tank and prevent water overflow.</p>
+        <p>In this project, I use an HC-SR04 ultrasonic sensor to measure the distance between the sensor and the water surface.</p>
+        <p>The sensor sends ultrasonic sound waves towards the water. When the waves hit the water surface, they reflect back to the sensor.</p>
+        <p>The Arduino Uno calculates the distance using the time taken by the sound waves to return.</p>
+        <p>After measuring the distance, Arduino calculates the actual water level by subtracting the measured distance from the total height of the tank.</p>
+        <p>Finally, the water level can be displayed to the user.</p>
+        <p>This project is useful for household water tanks, agriculture and industrial water storage systems.</p>
+        <p><strong>Thank you.</strong></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+ 
